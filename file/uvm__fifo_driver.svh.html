@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fifo_driver.svh | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity source-page">
+<header class="decl">
+  <h1><span class="kw">file</span> <span class="name">fifo_driver.svh</span></h1>
+  <p class="where"><code>uvm/fifo_driver.svh</code> <span>41 lines</span></p>
+</header>
+<p class="defines">Defines <a href="../class/fifo_agent_pkg.fifo_driver.html"><code>fifo_driver</code></a>.</p>
+<aside class="warn"><span class="taglabel">Parser</span> 1 syntax diagnostic; documentation near these lines may be incomplete.
+<ul><li><a href="#L-21">line 21</a> ExpectedStatement</li></ul></aside>
+<details class="notes"><summary>3 unresolved macros or includes (expected without a full file list)</summary>
+<ul><li><a href="#L-5">line 5</a> <code>`uvm_component_utils</code></li><li><a href="#L-18">line 18</a> <code>`uvm_fatal</code></li><li><a href="#L-20">line 20</a> <code>`uvm_fatal</code></li></ul></details>
+<div class="codewrap"><div class="source highlight"><pre><span></span><span id="L-1"><span class="c1">/// Drives @ref fifo_item transfers onto `stream_if`.</span>
+</span><span id="L-2"><span class="c1">///</span>
+</span><span id="L-3"><span class="c1">/// Waits `delay` idle cycles, then holds `valid` until the DUT accepts.</span>
+</span><span id="L-4"><span class="kd">class</span><span class="w"> </span><span class="nc">fifo_driver</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="nc">uvm_driver</span><span class="w"> </span><span class="p">#(</span><span class="n">fifo_item</span><span class="p">);</span>
+</span><span id="L-5"><span class="w">  </span><span class="no">`uvm_component_utils</span><span class="p">(</span><span class="n">fifo_driver</span><span class="p">)</span>
+</span><span id="L-6">
+</span><span id="L-7"><span class="w">  </span><span class="k">virtual</span><span class="w"> </span><span class="n">stream_if</span><span class="w"> </span><span class="n">vif</span><span class="p">;</span><span class="w">     </span><span class="c1">///&lt; driven interface</span>
+</span><span id="L-8"><span class="w">  </span><span class="n">fifo_agent_cfg</span><span class="w">    </span><span class="n">cfg</span><span class="p">;</span><span class="w">     </span><span class="c1">///&lt; agent configuration</span>
+</span><span id="L-9">
+</span><span id="L-10"><span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">uvm_component</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+</span><span id="L-11"><span class="w">    </span><span class="k">super</span><span class="p">.</span><span class="k">new</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+</span><span id="L-12"><span class="w">  </span><span class="k">endfunction</span>
+</span><span id="L-13">
+</span><span id="L-14"><span class="w">  </span><span class="c1">/// Fetch the configuration and the virtual interface.</span>
+</span><span id="L-15"><span class="w">  </span><span class="k">virtual</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">build_phase</span><span class="p">(</span><span class="n">uvm_phase</span><span class="w"> </span><span class="n">phase</span><span class="p">);</span>
+</span><span id="L-16"><span class="w">    </span><span class="k">super</span><span class="p">.</span><span class="n">build_phase</span><span class="p">(</span><span class="n">phase</span><span class="p">);</span>
+</span><span id="L-17"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">uvm_config_db</span><span class="p">#(</span><span class="n">fifo_agent_cfg</span><span class="p">)</span><span class="o">::</span><span class="n">get</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"cfg"</span><span class="p">,</span><span class="w"> </span><span class="n">cfg</span><span class="p">))</span>
+</span><span id="L-18"><span class="w">      </span><span class="no">`uvm_fatal</span><span class="p">(</span><span class="s">"NOCFG"</span><span class="p">,</span><span class="w"> </span><span class="s">"fifo_agent_cfg not set"</span><span class="p">)</span>
+</span><span id="L-19"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">uvm_config_db</span><span class="p">#(</span><span class="k">virtual</span><span class="w"> </span><span class="n">stream_if</span><span class="p">)</span><span class="o">::</span><span class="n">get</span><span class="p">(</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"vif"</span><span class="p">,</span><span class="w"> </span><span class="n">vif</span><span class="p">))</span>
+</span><span id="L-20"><span class="w">      </span><span class="no">`uvm_fatal</span><span class="p">(</span><span class="s">"NOVIF"</span><span class="p">,</span><span class="w"> </span><span class="s">"stream_if not set"</span><span class="p">)</span>
+</span><span id="L-21"><span class="w">  </span><span class="k">endfunction</span>
+</span><span id="L-22">
+</span><span id="L-23"><span class="w">  </span><span class="c1">/// Pull items from the sequencer forever and drive them.</span>
+</span><span id="L-24"><span class="w">  </span><span class="k">virtual</span><span class="w"> </span><span class="k">task</span><span class="w"> </span><span class="n">run_phase</span><span class="p">(</span><span class="n">uvm_phase</span><span class="w"> </span><span class="n">phase</span><span class="p">);</span>
+</span><span id="L-25"><span class="w">    </span><span class="k">forever</span><span class="w"> </span><span class="k">begin</span>
+</span><span id="L-26"><span class="w">      </span><span class="n">seq_item_port</span><span class="p">.</span><span class="n">get_next_item</span><span class="p">(</span><span class="n">req</span><span class="p">);</span>
+</span><span id="L-27"><span class="w">      </span><span class="n">drive_item</span><span class="p">(</span><span class="n">req</span><span class="p">);</span>
+</span><span id="L-28"><span class="w">      </span><span class="n">seq_item_port</span><span class="p">.</span><span class="n">item_done</span><span class="p">();</span>
+</span><span id="L-29"><span class="w">    </span><span class="k">end</span>
+</span><span id="L-30"><span class="w">  </span><span class="k">endtask</span>
+</span><span id="L-31">
+</span><span id="L-32"><span class="w">  </span><span class="c1">/// Drive one item, honouring its delay.</span>
+</span><span id="L-33"><span class="w">  </span><span class="c1">/// @param it  item to drive</span>
+</span><span id="L-34"><span class="w">  </span><span class="k">protected</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="k">task</span><span class="w"> </span><span class="n">drive_item</span><span class="p">(</span><span class="n">fifo_item</span><span class="w"> </span><span class="n">it</span><span class="p">);</span>
+</span><span id="L-35"><span class="w">    </span><span class="k">repeat</span><span class="w"> </span><span class="p">(</span><span class="n">it</span><span class="p">.</span><span class="n">delay</span><span class="p">)</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">vif</span><span class="p">.</span><span class="n">clk</span><span class="p">);</span>
+</span><span id="L-36"><span class="w">    </span><span class="n">vif</span><span class="p">.</span><span class="n">valid</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mb">1'b1</span><span class="p">;</span>
+</span><span id="L-37"><span class="w">    </span><span class="n">vif</span><span class="p">.</span><span class="n">data</span><span class="w">  </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">it</span><span class="p">.</span><span class="n">data</span><span class="p">;</span>
+</span><span id="L-38"><span class="w">    </span><span class="k">do</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">vif</span><span class="p">.</span><span class="n">clk</span><span class="p">);</span><span class="w"> </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vif</span><span class="p">.</span><span class="n">ready</span><span class="p">);</span>
+</span><span id="L-39"><span class="w">    </span><span class="n">vif</span><span class="p">.</span><span class="n">valid</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mb">1'b0</span><span class="p">;</span>
+</span><span id="L-40"><span class="w">  </span><span class="k">endtask</span>
+</span><span id="L-41"><span class="kd">endclass</span>
+</span></pre></div>
+</div>
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

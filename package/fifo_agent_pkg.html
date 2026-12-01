@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>package fifo_agent_pkg | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity">
+<header class="decl">
+  <h1><span class="kw">package</span> <span class="name">fifo_agent_pkg</span></h1>
+  <p class="where"><a class="src" href="../file/uvm__fifo_agent_pkg.sv.html#L-5" title="View source">uvm/fifo_agent_pkg.sv:5</a>
+<span class="import">imports <code>uvm_pkg::*</code></span></p>
+</header>
+<p class="lead">UVM agent for the FIFO write/read streaming ports.</p><div class="prose"><p>Contains the sequence item, driver, monitor, sequencer, agent and a small
+sequence library. Import it together with <code>uvm_pkg</code>.</p>
+</div><div class="prose"></div>
+
+
+<h2 id="classes" class="sec"><a class="sec-anchor" href="#classes">Classes</a> <span class="count">7</span></h2>
+<table class="summary">
+<tbody>
+<tr><td class="name"><a href="../class/fifo_agent_pkg.fifo_item.html"><code>fifo_item</code></a> <span class="role">sequence item</span></td><td>One write or read transfer on a FIFO port.</td></tr>
+<tr><td class="name"><a href="../class/fifo_agent_pkg.fifo_agent_cfg.html"><code>fifo_agent_cfg</code></a> <span class="role">object</span></td><td>Configuration object for <a href="../class/fifo_agent_pkg.fifo_agent.html"><code>fifo_agent</code></a>.</td></tr>
+<tr><td class="name"><a href="../class/fifo_agent_pkg.fifo_driver.html"><code>fifo_driver</code></a> <span class="role">driver</span></td><td>Drives <a href="../class/fifo_agent_pkg.fifo_item.html"><code>fifo_item</code></a> transfers onto <a href="../interface/stream_if.html"><code>stream_if</code></a>.</td></tr>
+<tr><td class="name"><a href="../class/fifo_agent_pkg.fifo_monitor.html"><code>fifo_monitor</code></a> <span class="role">monitor</span></td><td>Passive monitor: reconstructs <a href="../class/fifo_agent_pkg.fifo_item.html"><code>fifo_item</code></a> from bus activity.</td></tr>
+<tr><td class="name"><a href="../class/fifo_agent_pkg.fifo_agent.html"><code>fifo_agent</code></a> <span class="role">agent</span></td><td>FIFO agent: driver + sequencer when active, monitor always.</td></tr>
+<tr><td class="name"><a href="../class/fifo_agent_pkg.fifo_base_seq.html"><code>fifo_base_seq</code></a> <span class="role">sequence</span></td><td>Base sequence: holds the item count knob.</td></tr>
+<tr><td class="name"><a href="../class/fifo_agent_pkg.fifo_burst_seq.html"><code>fifo_burst_seq</code></a> <span class="role">sequence</span></td><td>Back-to-back random traffic with zero delay.</td></tr>
+</tbody></table>
+
+
+<h2 id="types" class="sec"><a class="sec-anchor" href="#types">Types</a> <span class="count">2</span></h2>
+<article class="member typedef" id="type-fifo_agent_mode_e">
+  <header class="member-head"><h4><code class="sig"><span class="kw">typedef</span> <span class="kw">enum</span> <span class="sname">fifo_agent_mode_e</span></code></h4><a class="src" href="../file/uvm__fifo_agent_pkg.sv.html#L-10" title="View source">fifo_agent_pkg.sv:10</a></header>
+  <div class="member-body">
+<p>Agent operating mode.</p>  <div class="tablewrap"><table class="members compact">
+  <thead><tr><th scope="col">Value</th><th scope="col">Encoding</th><th scope="col">Description</th></tr></thead><tbody>
+<tr id="enum-FIFO_MASTER"><td class="name"><code>FIFO_MASTER</code></td><td></td><td class="desc"></td></tr><tr id="enum-FIFO_SLAVE"><td class="name"><code>FIFO_SLAVE</code></td><td></td><td class="desc"></td></tr><tr id="enum-FIFO_PASSIVE"><td class="name"><code>FIFO_PASSIVE</code></td><td></td><td class="desc"></td></tr>  </tbody></table></div>
+  </div>
+</article><article class="member typedef" id="type-fifo_sequencer">
+  <header class="member-head"><h4><code class="sig"><span class="kw">typedef</span> <code class="tt ">uvm_sequencer #(<a href="../class/fifo_agent_pkg.fifo_item.html">fifo_item</a>)</code> <span class="sname">fifo_sequencer</span></code></h4><a class="src" href="../file/uvm__fifo_agent_pkg.sv.html#L-18" title="View source">fifo_agent_pkg.sv:18</a></header>
+  <div class="member-body">
+<p>Sequencer for <a href="../class/fifo_agent_pkg.fifo_item.html"><code>fifo_item</code></a> transactions.</p>  </div>
+</article>
+
+<h2 id="imported-by" class="sec"><a class="sec-anchor" href="#imported-by">Imported by</a> <span class="count">1</span></h2>
+<ul class="links"><li><a href="../package/fifo_env_pkg.html"><code>fifo_env_pkg</code></a></li></ul>
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

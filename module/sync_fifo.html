@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>module sync_fifo | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity">
+<header class="decl">
+  <h1><span class="kw">module</span> <span class="name">sync_fifo</span></h1>
+  <p class="where"><a class="src" href="../file/rtl__sync_fifo.sv.html#L-16" title="View source">rtl/sync_fifo.sv:16</a>
+<span class="import">imports <a href="../package/fifo_pkg.html"><code>fifo_pkg::*</code></a></span>  </p>
+</header>
+<p class="lead">Synchronous single-clock FIFO.</p><div class="prose"><p>Registered-output FIFO with configurable width and depth. Writes into a full
+FIFO and reads from an empty FIFO are ignored and flagged.</p>
+<figure class="diagram wavedrom"><script type="WaveDrom">{ signal: [
+  { name: "clk_i",   wave: "p......" },
+  { name: "wvalid_i", wave: "01..0.." },
+  { name: "rvalid_o", wave: "0.1...0" }
+]}
+</script><noscript><pre class="diagram-src"><code>{ signal: [
+  { name: &quot;clk_i&quot;,   wave: &quot;p......&quot; },
+  { name: &quot;wvalid_i&quot;, wave: &quot;01..0..&quot; },
+  { name: &quot;rvalid_o&quot;, wave: &quot;0.1...0&quot; }
+]}
+</code></pre></noscript></figure></div><div class="prose"><aside class="note"><span class="taglabel">Note</span> Depth must be a power of two.</aside></div>
+
+
+<figure class="pinout-fig">
+  <div class="pinout-scroll"><svg class="pinout" viewBox="0 0 367 207" width="367" height="207" role="img" aria-labelledby="pinout-title" xmlns="http://www.w3.org/2000/svg">
+<title id="pinout-title">Pinout of module sync_fifo: 5 pins on the left (inputs), 5 on the right (outputs and inouts)</title>
+<rect class="pin-box" x="56.0" y="8.0" width="170.0" height="191.0" rx="3" fill="#f5f7f4" stroke="#1c2430" stroke-width="1.6"/>
+<text class="pin-title" x="141.0" y="34.0" text-anchor="middle" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="600">sync_fifo</text>
+<text class="pin-params" x="141.0" y="52.0" text-anchor="middle" fill="#5a6472" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5">#(Width, Depth, T)</text>
+<line class="pin-sep" x1="56.0" x2="226.0" y1="58.0" y2="58.0" stroke="#d8ddd5"/>
+<a href="#port-clk_i" class="pin pin-in" color="#0e7480">
+<title>input logic clk_i</title>
+<line class="pin-wire" x1="8.0" x2="56.0" y1="78.5" y2="78.5" stroke="#0e7480" stroke-width="1.6"/>
+<path class="pin-mark" d="M8.0,74.5 L15.0,78.5 L8.0,82.5 Z" fill="#0e7480"/>
+<path class="pin-clock" d="M56.0,73.5 L63.0,78.5 L56.0,83.5" fill="none" stroke="#1c2430" stroke-width="1.2"/>
+<text class="pin-name" x="72.0" y="82.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">clk_i</text>
+</a>
+<a href="#port-rst_ni" class="pin pin-in" color="#0e7480">
+<title>input logic rst_ni</title>
+<line class="pin-wire" x1="8.0" x2="49.0" y1="103.5" y2="103.5" stroke="#0e7480" stroke-width="1.6"/>
+<circle class="pin-bubble" cx="52.5" cy="103.5" r="3.5" fill="#f5f7f4" stroke="#0e7480" stroke-width="1.4"/>
+<path class="pin-mark" d="M8.0,99.5 L15.0,103.5 L8.0,107.5 Z" fill="#0e7480"/>
+<text class="pin-name" x="64.0" y="107.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">rst_ni</text>
+</a>
+<a href="#port-wvalid_i" class="pin pin-in" color="#0e7480">
+<title>input logic wvalid_i</title>
+<line class="pin-wire" x1="8.0" x2="56.0" y1="128.5" y2="128.5" stroke="#0e7480" stroke-width="1.6"/>
+<path class="pin-mark" d="M8.0,124.5 L15.0,128.5 L8.0,132.5 Z" fill="#0e7480"/>
+<text class="pin-name" x="64.0" y="132.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">wvalid_i</text>
+</a>
+<a href="#port-wdata_i" class="pin pin-in" color="#0e7480">
+<title>input logic [Width-1:0] wdata_i</title>
+<line class="pin-wire pin-bus" x1="8.0" x2="56.0" y1="153.5" y2="153.5" stroke="#0e7480" stroke-width="3.4"/>
+<path class="pin-mark" d="M8.0,149.5 L15.0,153.5 L8.0,157.5 Z" fill="#0e7480"/>
+<line class="pin-slash" x1="32.0" x2="40.0" y1="158.5" y2="148.5" stroke="#0e7480" stroke-width="1.3"/>
+<text class="pin-width" x="36.0" y="147.0" text-anchor="middle" fill="#0e7480" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">Width</text>
+<text class="pin-name" x="64.0" y="157.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">wdata_i</text>
+</a>
+<a href="#port-rready_o" class="pin pin-in" color="#0e7480">
+<title>input logic rready_o</title>
+<line class="pin-wire" x1="8.0" x2="56.0" y1="178.5" y2="178.5" stroke="#0e7480" stroke-width="1.6"/>
+<path class="pin-mark" d="M8.0,174.5 L15.0,178.5 L8.0,182.5 Z" fill="#0e7480"/>
+<text class="pin-name" x="64.0" y="182.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">rready_o</text>
+</a>
+<a href="#port-wready_o" class="pin pin-out" color="#8a6200">
+<title>output logic wready_o</title>
+<line class="pin-wire" x1="274.0" x2="226.0" y1="78.5" y2="78.5" stroke="#8a6200" stroke-width="1.6"/>
+<path class="pin-mark" d="M267.0,74.5 L274.0,78.5 L267.0,82.5 Z" fill="#8a6200"/>
+<text class="pin-name" x="218.0" y="82.5" text-anchor="end" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">wready_o</text>
+</a>
+<a href="#port-rvalid_o" class="pin pin-out" color="#8a6200">
+<title>output logic rvalid_o</title>
+<line class="pin-wire" x1="274.0" x2="226.0" y1="103.5" y2="103.5" stroke="#8a6200" stroke-width="1.6"/>
+<path class="pin-mark" d="M267.0,99.5 L274.0,103.5 L267.0,107.5 Z" fill="#8a6200"/>
+<text class="pin-name" x="218.0" y="107.5" text-anchor="end" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">rvalid_o</text>
+</a>
+<a href="#port-rdata_o" class="pin pin-out" color="#8a6200">
+<title>output logic [Width-1:0] rdata_o</title>
+<line class="pin-wire pin-bus" x1="274.0" x2="226.0" y1="128.5" y2="128.5" stroke="#8a6200" stroke-width="3.4"/>
+<path class="pin-mark" d="M267.0,124.5 L274.0,128.5 L267.0,132.5 Z" fill="#8a6200"/>
+<line class="pin-slash" x1="242.0" x2="250.0" y1="133.5" y2="123.5" stroke="#8a6200" stroke-width="1.3"/>
+<text class="pin-width" x="246.0" y="122.0" text-anchor="middle" fill="#8a6200" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">Width</text>
+<text class="pin-name" x="218.0" y="132.5" text-anchor="end" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">rdata_o</text>
+</a>
+<a href="#port-state_o" class="pin pin-out" color="#8a6200">
+<title>output fifo_state_e state_o</title>
+<line class="pin-wire" x1="274.0" x2="226.0" y1="153.5" y2="153.5" stroke="#8a6200" stroke-width="1.6"/>
+<path class="pin-mark" d="M267.0,149.5 L274.0,153.5 L267.0,157.5 Z" fill="#8a6200"/>
+<text class="pin-name" x="218.0" y="157.5" text-anchor="end" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">state_o</text>
+<text class="pin-type" x="280.0" y="157.0" text-anchor="start" fill="#5a6472" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5">fifo_state_e</text>
+</a>
+<a href="#port-count_o" class="pin pin-out" color="#8a6200">
+<title>output fifo_count_t count_o</title>
+<line class="pin-wire" x1="274.0" x2="226.0" y1="178.5" y2="178.5" stroke="#8a6200" stroke-width="1.6"/>
+<path class="pin-mark" d="M267.0,174.5 L274.0,178.5 L267.0,182.5 Z" fill="#8a6200"/>
+<text class="pin-name" x="218.0" y="182.5" text-anchor="end" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">count_o</text>
+<text class="pin-type" x="280.0" y="182.0" text-anchor="start" fill="#5a6472" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5">fifo_count_t</text>
+</a>
+</svg></div>
+  <figcaption>Pins link to the port table. Left: inputs and consuming interfaces. Right: outputs, inouts and producing interfaces. ○ marks active-low, ▷ inside the box marks a clock.</figcaption>
+</figure>
+
+<h2 id="parameters" class="sec"><a class="sec-anchor" href="#parameters">Parameters</a> <span class="count">3</span></h2>
+<div class="tablewrap"><table class="members params">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr id="param-Width">
+<td class="name"><code>Width</code></td>
+<td><code class="tt ">int unsigned</code></td>
+<td><code class="tt "><a href="../package/fifo_pkg.html#param-DataWidth">DataWidth</a></code></td>
+<td class="desc"><p>data width in bits</p></td>
+</tr>
+<tr id="param-Depth">
+<td class="name"><code>Depth</code></td>
+<td><code class="tt ">int unsigned</code></td>
+<td><code class="tt ">16</code></td>
+<td class="desc"><p>number of entries</p></td>
+</tr>
+<tr id="param-T">
+<td class="name"><code>T</code></td>
+<td><code class="tt kwtype">type</code></td>
+<td><code class="tt "><a href="../package/fifo_pkg.html#type-fifo_entry_t">fifo_entry_t</a></code></td>
+<td class="desc"></td>
+</tr>
+</tbody></table></div>
+
+<h2 id="ports" class="sec"><a class="sec-anchor" href="#ports">Ports</a> <span class="count">10</span></h2>
+<div class="tablewrap"><table class="members ports">
+<thead><tr><th scope="col">Direction</th><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr id="port-clk_i" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>clk_i</code></td>
+<td><code class="tt ">logic</code></td>
+<td class="desc"><p>clock</p></td>
+</tr>
+<tr id="port-rst_ni" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>rst_ni</code></td>
+<td><code class="tt ">logic</code></td>
+<td class="desc"><p>active-low asynchronous reset</p></td>
+</tr>
+<tr id="port-wvalid_i" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>wvalid_i</code></td>
+<td><code class="tt ">logic</code></td>
+<td class="desc"><p>write request</p></td>
+</tr>
+<tr id="port-wready_o" class="row-out">
+<td class="dircell"><span class="dir dir-out"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M9 1.5L1.5 5 9 8.5z"/></svg>out</span></td>
+<td class="name"><code>wready_o</code></td>
+<td><code class="tt ">logic</code></td>
+<td class="desc"><p>FIFO can accept a write</p></td>
+</tr>
+<tr id="port-wdata_i" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>wdata_i</code></td>
+<td><code class="tt ">logic [<a href="../module/sync_fifo.html#param-Width">Width</a>-1:0]</code> <span class="width" title="Packed width">Width bits</span></td>
+<td class="desc"><p>write data</p></td>
+</tr>
+<tr id="port-rvalid_o" class="row-out">
+<td class="dircell"><span class="dir dir-out"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M9 1.5L1.5 5 9 8.5z"/></svg>out</span></td>
+<td class="name"><code>rvalid_o</code></td>
+<td><code class="tt ">logic</code></td>
+<td class="desc"><p>read data valid</p></td>
+</tr>
+<tr id="port-rready_o" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>rready_o</code></td>
+<td><code class="tt ">logic</code></td>
+<td class="desc"></td>
+</tr>
+<tr id="port-rdata_o" class="row-out">
+<td class="dircell"><span class="dir dir-out"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M9 1.5L1.5 5 9 8.5z"/></svg>out</span></td>
+<td class="name"><code>rdata_o</code></td>
+<td><code class="tt ">logic [<a href="../module/sync_fifo.html#param-Width">Width</a>-1:0]</code> <span class="width" title="Packed width">Width bits</span></td>
+<td class="desc"><p>read data</p></td>
+</tr>
+<tr id="port-state_o" class="row-out">
+<td class="dircell"><span class="dir dir-out"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M9 1.5L1.5 5 9 8.5z"/></svg>out</span></td>
+<td class="name"><code>state_o</code></td>
+<td><code class="tt "><a href="../package/fifo_pkg.html#type-fifo_state_e">fifo_state_e</a></code></td>
+<td class="desc"><p>occupancy state</p></td>
+</tr>
+<tr id="port-count_o" class="row-out">
+<td class="dircell"><span class="dir dir-out"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M9 1.5L1.5 5 9 8.5z"/></svg>out</span></td>
+<td class="name"><code>count_o</code></td>
+<td><code class="tt "><a href="../package/fifo_pkg.html#type-fifo_count_t">fifo_count_t</a></code></td>
+<td class="desc"></td>
+</tr>
+</tbody></table></div>
+
+
+
+<h2 id="used-by" class="sec"><a class="sec-anchor" href="#used-by">Instantiated by</a> <span class="count">1</span></h2>
+<ul class="links"><li><a href="../module/fifo_top.html"><code>fifo_top</code></a></li></ul>
+
+
+
+<h2 id="localparams" class="sec"><a class="sec-anchor" href="#localparams">Local parameters</a> <span class="count">1</span></h2>
+<div class="tablewrap"><table class="members params">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr id="param-PtrW">
+<td class="name"><code>PtrW</code></td>
+<td><code class="tt ">int unsigned</code></td>
+<td><code class="tt ">$clog2(<a href="../module/sync_fifo.html#param-Depth">Depth</a>)</code></td>
+<td class="desc"></td>
+</tr>
+</tbody></table></div>
+
+<h2 id="signals" class="sec"><a class="sec-anchor" href="#signals">Internal signals</a> <span class="count">1</span></h2>
+<div class="tablewrap"><table class="members compact">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr id="sig-mem_q"><td class="name"><code>mem_q</code></td><td><code class="tt ">logic [<a href="../module/sync_fifo.html#param-Width">Width</a>-1:0]</code></td><td class="desc"><p>Storage array.</p></td></tr></tbody></table></div>
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

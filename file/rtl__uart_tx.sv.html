@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uart_tx.sv | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity source-page">
+<header class="decl">
+  <h1><span class="kw">file</span> <span class="name">uart_tx.sv</span></h1>
+  <p class="where"><code>rtl/uart_tx.sv</code> <span>24 lines</span></p>
+</header>
+<p class="defines">Defines <a href="../module/uart_tx.html"><code>uart_tx</code></a>.</p>
+<div class="codewrap"><div class="source highlight"><pre><span></span><span id="L-1"><span class="c1">// Copyright lowRISC-style contributors.</span>
+</span><span id="L-2"><span class="c1">// Licensed under the Apache License, Version 2.0, see LICENSE for details.</span>
+</span><span id="L-3"><span class="c1">// SPDX-License-Identifier: Apache-2.0</span>
+</span><span id="L-4"><span class="c1">//</span>
+</span><span id="L-5"><span class="c1">// Description: UART transmitter with programmable baud tick.</span>
+</span><span id="L-6">
+</span><span id="L-7"><span class="k">module</span><span class="w"> </span><span class="n">uart_tx</span><span class="w"> </span><span class="p">#(</span>
+</span><span id="L-8"><span class="w">  </span><span class="k">parameter</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">NcoWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="w">  </span><span class="c1">// width of the baud NCO</span>
+</span><span id="L-9"><span class="p">)</span><span class="w"> </span><span class="p">(</span>
+</span><span id="L-10"><span class="w">  </span><span class="k">input</span><span class="w">               </span><span class="n">clk_i</span><span class="p">,</span>
+</span><span id="L-11"><span class="w">  </span><span class="k">input</span><span class="w">               </span><span class="n">rst_ni</span><span class="p">,</span>
+</span><span id="L-12">
+</span><span id="L-13"><span class="w">  </span><span class="c1">// Transmit enable, sampled every tick</span>
+</span><span id="L-14"><span class="w">  </span><span class="k">input</span><span class="w">               </span><span class="n">tx_enable</span><span class="p">,</span>
+</span><span id="L-15"><span class="w">  </span><span class="k">input</span><span class="w">               </span><span class="n">tick_baud_x16</span><span class="p">,</span><span class="w">  </span><span class="c1">// 16x oversampled baud tick</span>
+</span><span id="L-16"><span class="w">  </span><span class="k">input</span><span class="w">        </span><span class="p">[</span><span class="mi">7</span><span class="o">:</span><span class="mi">0</span><span class="p">]</span><span class="w">  </span><span class="n">wr_data</span><span class="p">,</span><span class="w">        </span><span class="c1">// byte to transmit</span>
+</span><span id="L-17"><span class="w">  </span><span class="k">input</span><span class="w">               </span><span class="n">wr</span><span class="p">,</span><span class="w">             </span><span class="c1">// load wr_data</span>
+</span><span id="L-18"><span class="w">  </span><span class="k">output</span><span class="w"> </span><span class="kt">logic</span><span class="w">        </span><span class="n">idle</span><span class="p">,</span><span class="w">           </span><span class="c1">// no transfer in progress</span>
+</span><span id="L-19"><span class="w">  </span><span class="k">output</span><span class="w"> </span><span class="kt">logic</span><span class="w">        </span><span class="n">tx</span><span class="w">              </span><span class="c1">// serial output</span>
+</span><span id="L-20"><span class="p">);</span>
+</span><span id="L-21">
+</span><span id="L-22"><span class="w">  </span><span class="kt">logic</span><span class="w"> </span><span class="p">[</span><span class="mi">3</span><span class="o">:</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="n">bit_cnt_q</span><span class="p">;</span><span class="w">  </span><span class="c1">// bits remaining in the current frame</span>
+</span><span id="L-23">
+</span><span id="L-24"><span class="k">endmodule</span>
+</span></pre></div>
+</div>
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

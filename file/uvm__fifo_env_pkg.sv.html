@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fifo_env_pkg.sv | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity source-page">
+<header class="decl">
+  <h1><span class="kw">file</span> <span class="name">fifo_env_pkg.sv</span></h1>
+  <p class="where"><code>uvm/fifo_env_pkg.sv</code> <span>65 lines</span></p>
+</header>
+<p class="defines">Defines <a href="../package/fifo_env_pkg.html"><code>fifo_env_pkg</code></a>, <a href="../class/fifo_env_pkg.fifo_scoreboard.html"><code>fifo_scoreboard</code></a>, <a href="../class/fifo_env_pkg.fifo_env.html"><code>fifo_env</code></a>, <a href="../class/fifo_env_pkg.fifo_base_test.html"><code>fifo_base_test</code></a>.</p>
+<aside class="warn"><span class="taglabel">Parser</span> 1 syntax diagnostic; documentation near these lines may be incomplete.
+<ul><li><a href="#L-27">line 27</a> ExpectedStatement</li></ul></aside>
+<details class="notes"><summary>7 unresolved macros or includes (expected without a full file list)</summary>
+<ul><li><a href="#L-5">line 5</a> <code>uvm_macros.svh, No such file or directory</code></li><li><a href="#L-7">line 7</a> <code>`uvm_analysis_imp_decl</code></li><li><a href="#L-8">line 8</a> <code>`uvm_analysis_imp_decl</code></li><li><a href="#L-12">line 12</a> <code>`uvm_component_utils</code></li><li><a href="#L-26">line 26</a> <code>`uvm_error</code></li><li><a href="#L-32">line 32</a> <code>`uvm_component_utils</code></li><li><a href="#L-56">line 56</a> <code>`uvm_component_utils</code></li></ul></details>
+<div class="codewrap"><div class="source highlight"><pre><span></span><span id="L-1"><span class="c1">/// Environment for the FIFO subsystem: one agent per port plus a scoreboard.</span>
+</span><span id="L-2"><span class="kn">package</span><span class="w"> </span><span class="n">fifo_env_pkg</span><span class="p">;</span>
+</span><span id="L-3"><span class="w">  </span><span class="k">import</span><span class="w"> </span><span class="n">uvm_pkg</span><span class="o">::*</span><span class="p">;</span>
+</span><span id="L-4"><span class="w">  </span><span class="k">import</span><span class="w"> </span><span class="n">fifo_agent_pkg</span><span class="o">::*</span><span class="p">;</span>
+</span><span id="L-5"><span class="w">  </span><span class="no">`include</span><span class="w"> </span><span class="s">"uvm_macros.svh"</span>
+</span><span id="L-6">
+</span><span id="L-7"><span class="w">  </span><span class="no">`uvm_analysis_imp_decl</span><span class="p">(</span><span class="n">_wr</span><span class="p">)</span>
+</span><span id="L-8"><span class="w">  </span><span class="no">`uvm_analysis_imp_decl</span><span class="p">(</span><span class="n">_rd</span><span class="p">)</span>
+</span><span id="L-9">
+</span><span id="L-10"><span class="w">  </span><span class="c1">/// In-order scoreboard comparing written and read data.</span>
+</span><span id="L-11"><span class="w">  </span><span class="kd">class</span><span class="w"> </span><span class="nc">fifo_scoreboard</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="nc">uvm_scoreboard</span><span class="p">;</span>
+</span><span id="L-12"><span class="w">    </span><span class="no">`uvm_component_utils</span><span class="p">(</span><span class="n">fifo_scoreboard</span><span class="p">)</span>
+</span><span id="L-13">
+</span><span id="L-14"><span class="w">    </span><span class="n">uvm_analysis_imp_wr</span><span class="w"> </span><span class="p">#(</span><span class="n">fifo_item</span><span class="p">,</span><span class="w"> </span><span class="n">fifo_scoreboard</span><span class="p">)</span><span class="w"> </span><span class="n">wr_imp</span><span class="p">;</span><span class="w">  </span><span class="c1">///&lt; writes, from the input agent</span>
+</span><span id="L-15"><span class="w">    </span><span class="n">uvm_analysis_imp_rd</span><span class="w"> </span><span class="p">#(</span><span class="n">fifo_item</span><span class="p">,</span><span class="w"> </span><span class="n">fifo_scoreboard</span><span class="p">)</span><span class="w"> </span><span class="n">rd_imp</span><span class="p">;</span><span class="w">  </span><span class="c1">///&lt; reads, from the output agent</span>
+</span><span id="L-16"><span class="w">    </span><span class="n">fifo_item</span><span class="w"> </span><span class="n">expected</span><span class="p">[$];</span><span class="w">                                     </span><span class="c1">///&lt; pending writes</span>
+</span><span id="L-17">
+</span><span id="L-18"><span class="w">    </span><span class="k">function</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">uvm_component</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+</span><span id="L-19"><span class="w">      </span><span class="k">super</span><span class="p">.</span><span class="k">new</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+</span><span id="L-20"><span class="w">    </span><span class="k">endfunction</span>
+</span><span id="L-21">
+</span><span id="L-22"><span class="w">    </span><span class="k">function</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">write_wr</span><span class="p">(</span><span class="n">fifo_item</span><span class="w"> </span><span class="n">t</span><span class="p">);</span><span class="w"> </span><span class="n">expected</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">t</span><span class="p">);</span><span class="w"> </span><span class="k">endfunction</span>
+</span><span id="L-23"><span class="w">    </span><span class="k">function</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">write_rd</span><span class="p">(</span><span class="n">fifo_item</span><span class="w"> </span><span class="n">t</span><span class="p">);</span><span class="w"> </span><span class="k">endfunction</span>
+</span><span id="L-24">
+</span><span id="L-25"><span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">check_phase</span><span class="p">(</span><span class="n">uvm_phase</span><span class="w"> </span><span class="n">phase</span><span class="p">);</span>
+</span><span id="L-26"><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">expected</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="no">`uvm_error</span><span class="p">(</span><span class="s">"SB"</span><span class="p">,</span><span class="w"> </span><span class="s">"items left in scoreboard"</span><span class="p">)</span>
+</span><span id="L-27"><span class="w">    </span><span class="k">endfunction</span>
+</span><span id="L-28"><span class="w">  </span><span class="kd">endclass</span>
+</span><span id="L-29">
+</span><span id="L-30"><span class="w">  </span><span class="c1">/// Top-level environment.</span>
+</span><span id="L-31"><span class="w">  </span><span class="kd">class</span><span class="w"> </span><span class="nc">fifo_env</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="nc">uvm_env</span><span class="p">;</span>
+</span><span id="L-32"><span class="w">    </span><span class="no">`uvm_component_utils</span><span class="p">(</span><span class="n">fifo_env</span><span class="p">)</span>
+</span><span id="L-33">
+</span><span id="L-34"><span class="w">    </span><span class="n">fifo_agent</span><span class="w">      </span><span class="n">in_agt</span><span class="p">;</span><span class="w">   </span><span class="c1">///&lt; drives the write port</span>
+</span><span id="L-35"><span class="w">    </span><span class="n">fifo_agent</span><span class="w">      </span><span class="n">out_agt</span><span class="p">;</span><span class="w">  </span><span class="c1">///&lt; drives the read port</span>
+</span><span id="L-36"><span class="w">    </span><span class="n">fifo_scoreboard</span><span class="w"> </span><span class="n">sb</span><span class="p">;</span>
+</span><span id="L-37">
+</span><span id="L-38"><span class="w">    </span><span class="k">function</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">uvm_component</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+</span><span id="L-39"><span class="w">      </span><span class="k">super</span><span class="p">.</span><span class="k">new</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+</span><span id="L-40"><span class="w">    </span><span class="k">endfunction</span>
+</span><span id="L-41">
+</span><span id="L-42"><span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">build_phase</span><span class="p">(</span><span class="n">uvm_phase</span><span class="w"> </span><span class="n">phase</span><span class="p">);</span>
+</span><span id="L-43"><span class="w">      </span><span class="n">in_agt</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">fifo_agent</span><span class="o">::</span><span class="n">type_id</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"in_agt"</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">);</span>
+</span><span id="L-44"><span class="w">      </span><span class="n">out_agt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fifo_agent</span><span class="o">::</span><span class="n">type_id</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"out_agt"</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">);</span>
+</span><span id="L-45"><span class="w">      </span><span class="n">sb</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">fifo_scoreboard</span><span class="o">::</span><span class="n">type_id</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"sb"</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">);</span>
+</span><span id="L-46"><span class="w">    </span><span class="k">endfunction</span>
+</span><span id="L-47">
+</span><span id="L-48"><span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">connect_phase</span><span class="p">(</span><span class="n">uvm_phase</span><span class="w"> </span><span class="n">phase</span><span class="p">);</span>
+</span><span id="L-49"><span class="w">      </span><span class="n">in_agt</span><span class="p">.</span><span class="n">ap</span><span class="p">.</span><span class="n">connect</span><span class="p">(</span><span class="n">sb</span><span class="p">.</span><span class="n">wr_imp</span><span class="p">);</span>
+</span><span id="L-50"><span class="w">      </span><span class="n">out_agt</span><span class="p">.</span><span class="n">ap</span><span class="p">.</span><span class="n">connect</span><span class="p">(</span><span class="n">sb</span><span class="p">.</span><span class="n">rd_imp</span><span class="p">);</span>
+</span><span id="L-51"><span class="w">    </span><span class="k">endfunction</span>
+</span><span id="L-52"><span class="w">  </span><span class="kd">endclass</span>
+</span><span id="L-53">
+</span><span id="L-54"><span class="w">  </span><span class="c1">/// Base test: builds the environment.</span>
+</span><span id="L-55"><span class="w">  </span><span class="kd">class</span><span class="w"> </span><span class="nc">fifo_base_test</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="nc">uvm_test</span><span class="p">;</span>
+</span><span id="L-56"><span class="w">    </span><span class="no">`uvm_component_utils</span><span class="p">(</span><span class="n">fifo_base_test</span><span class="p">)</span>
+</span><span id="L-57"><span class="w">    </span><span class="n">fifo_env</span><span class="w"> </span><span class="n">env</span><span class="p">;</span>
+</span><span id="L-58"><span class="w">    </span><span class="k">function</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">uvm_component</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+</span><span id="L-59"><span class="w">      </span><span class="k">super</span><span class="p">.</span><span class="k">new</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+</span><span id="L-60"><span class="w">    </span><span class="k">endfunction</span>
+</span><span id="L-61"><span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">build_phase</span><span class="p">(</span><span class="n">uvm_phase</span><span class="w"> </span><span class="n">phase</span><span class="p">);</span>
+</span><span id="L-62"><span class="w">      </span><span class="n">env</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fifo_env</span><span class="o">::</span><span class="n">type_id</span><span class="o">::</span><span class="n">create</span><span class="p">(</span><span class="s">"env"</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">);</span>
+</span><span id="L-63"><span class="w">    </span><span class="k">endfunction</span>
+</span><span id="L-64"><span class="w">  </span><span class="kd">endclass</span>
+</span><span id="L-65"><span class="k">endpackage</span>
+</span></pre></div>
+</div>
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

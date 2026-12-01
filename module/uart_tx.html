@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>module uart_tx | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity">
+<header class="decl">
+  <h1><span class="kw">module</span> <span class="name">uart_tx</span></h1>
+  <p class="where"><a class="src" href="../file/rtl__uart_tx.sv.html#L-7" title="View source">rtl/uart_tx.sv:7</a>
+  </p>
+</header>
+<p class="lead">UART transmitter with programmable baud tick.</p><div class="prose"></div>
+
+
+<figure class="pinout-fig">
+  <div class="pinout-scroll"><svg class="pinout" viewBox="0 0 284 232" width="284" height="232" role="img" aria-labelledby="pinout-title" xmlns="http://www.w3.org/2000/svg">
+<title id="pinout-title">Pinout of module uart_tx: 6 pins on the left (inputs), 2 on the right (outputs and inouts)</title>
+<rect class="pin-box" x="56.0" y="8.0" width="172.1" height="216.0" rx="3" fill="#f5f7f4" stroke="#1c2430" stroke-width="1.6"/>
+<text class="pin-title" x="142.1" y="34.0" text-anchor="middle" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="600">uart_tx</text>
+<text class="pin-params" x="142.1" y="52.0" text-anchor="middle" fill="#5a6472" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="10.5">#(NcoWidth)</text>
+<line class="pin-sep" x1="56.0" x2="228.1" y1="58.0" y2="58.0" stroke="#d8ddd5"/>
+<a href="#port-clk_i" class="pin pin-in" color="#0e7480">
+<title>input  clk_i</title>
+<line class="pin-wire" x1="8.0" x2="56.0" y1="78.5" y2="78.5" stroke="#0e7480" stroke-width="1.6"/>
+<path class="pin-mark" d="M8.0,74.5 L15.0,78.5 L8.0,82.5 Z" fill="#0e7480"/>
+<path class="pin-clock" d="M56.0,73.5 L63.0,78.5 L56.0,83.5" fill="none" stroke="#1c2430" stroke-width="1.2"/>
+<text class="pin-name" x="72.0" y="82.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">clk_i</text>
+</a>
+<a href="#port-rst_ni" class="pin pin-in" color="#0e7480">
+<title>input  rst_ni</title>
+<line class="pin-wire" x1="8.0" x2="49.0" y1="103.5" y2="103.5" stroke="#0e7480" stroke-width="1.6"/>
+<circle class="pin-bubble" cx="52.5" cy="103.5" r="3.5" fill="#f5f7f4" stroke="#0e7480" stroke-width="1.4"/>
+<path class="pin-mark" d="M8.0,99.5 L15.0,103.5 L8.0,107.5 Z" fill="#0e7480"/>
+<text class="pin-name" x="64.0" y="107.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">rst_ni</text>
+</a>
+<a href="#port-tx_enable" class="pin pin-in" color="#0e7480">
+<title>input  tx_enable</title>
+<line class="pin-wire" x1="8.0" x2="56.0" y1="128.5" y2="128.5" stroke="#0e7480" stroke-width="1.6"/>
+<path class="pin-mark" d="M8.0,124.5 L15.0,128.5 L8.0,132.5 Z" fill="#0e7480"/>
+<text class="pin-name" x="64.0" y="132.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">tx_enable</text>
+</a>
+<a href="#port-tick_baud_x16" class="pin pin-in" color="#0e7480">
+<title>input  tick_baud_x16</title>
+<line class="pin-wire" x1="8.0" x2="56.0" y1="153.5" y2="153.5" stroke="#0e7480" stroke-width="1.6"/>
+<path class="pin-mark" d="M8.0,149.5 L15.0,153.5 L8.0,157.5 Z" fill="#0e7480"/>
+<text class="pin-name" x="64.0" y="157.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">tick_baud_x16</text>
+</a>
+<a href="#port-wr_data" class="pin pin-in" color="#0e7480">
+<title>input [7:0] wr_data</title>
+<line class="pin-wire pin-bus" x1="8.0" x2="56.0" y1="178.5" y2="178.5" stroke="#0e7480" stroke-width="3.4"/>
+<path class="pin-mark" d="M8.0,174.5 L15.0,178.5 L8.0,182.5 Z" fill="#0e7480"/>
+<line class="pin-slash" x1="32.0" x2="40.0" y1="183.5" y2="173.5" stroke="#0e7480" stroke-width="1.3"/>
+<text class="pin-width" x="36.0" y="172.0" text-anchor="middle" fill="#0e7480" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="500">8</text>
+<text class="pin-name" x="64.0" y="182.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">wr_data</text>
+</a>
+<a href="#port-wr" class="pin pin-in" color="#0e7480">
+<title>input  wr</title>
+<line class="pin-wire" x1="8.0" x2="56.0" y1="203.5" y2="203.5" stroke="#0e7480" stroke-width="1.6"/>
+<path class="pin-mark" d="M8.0,199.5 L15.0,203.5 L8.0,207.5 Z" fill="#0e7480"/>
+<text class="pin-name" x="64.0" y="207.5" text-anchor="start" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">wr</text>
+</a>
+<a href="#port-idle" class="pin pin-out" color="#8a6200">
+<title>output logic idle</title>
+<line class="pin-wire" x1="276.1" x2="228.1" y1="78.5" y2="78.5" stroke="#8a6200" stroke-width="1.6"/>
+<path class="pin-mark" d="M269.1,74.5 L276.1,78.5 L269.1,82.5 Z" fill="#8a6200"/>
+<text class="pin-name" x="220.1" y="82.5" text-anchor="end" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">idle</text>
+</a>
+<a href="#port-tx" class="pin pin-out" color="#8a6200">
+<title>output logic tx</title>
+<line class="pin-wire" x1="276.1" x2="228.1" y1="103.5" y2="103.5" stroke="#8a6200" stroke-width="1.6"/>
+<path class="pin-mark" d="M269.1,99.5 L276.1,103.5 L269.1,107.5 Z" fill="#8a6200"/>
+<text class="pin-name" x="220.1" y="107.5" text-anchor="end" fill="#1c2430" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">tx</text>
+</a>
+</svg></div>
+  <figcaption>Pins link to the port table. Left: inputs and consuming interfaces. Right: outputs, inouts and producing interfaces. ○ marks active-low, ▷ inside the box marks a clock.</figcaption>
+</figure>
+
+<h2 id="parameters" class="sec"><a class="sec-anchor" href="#parameters">Parameters</a> <span class="count">1</span></h2>
+<div class="tablewrap"><table class="members params">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr id="param-NcoWidth">
+<td class="name"><code>NcoWidth</code></td>
+<td><code class="tt ">int unsigned</code></td>
+<td><code class="tt ">16</code></td>
+<td class="desc"><p>width of the baud NCO</p></td>
+</tr>
+</tbody></table></div>
+
+<h2 id="ports" class="sec"><a class="sec-anchor" href="#ports">Ports</a> <span class="count">8</span></h2>
+<div class="tablewrap"><table class="members ports">
+<thead><tr><th scope="col">Direction</th><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr id="port-clk_i" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>clk_i</code></td>
+<td></td>
+<td class="desc"></td>
+</tr>
+<tr id="port-rst_ni" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>rst_ni</code></td>
+<td></td>
+<td class="desc"></td>
+</tr>
+<tr id="port-tx_enable" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>tx_enable</code></td>
+<td></td>
+<td class="desc"><p>Transmit enable, sampled every tick</p></td>
+</tr>
+<tr id="port-tick_baud_x16" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>tick_baud_x16</code></td>
+<td></td>
+<td class="desc"><p>16x oversampled baud tick</p></td>
+</tr>
+<tr id="port-wr_data" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>wr_data</code></td>
+<td><code class="tt ">[7:0]</code> <span class="width" title="Packed width">8 bits</span></td>
+<td class="desc"><p>byte to transmit</p></td>
+</tr>
+<tr id="port-wr" class="row-in">
+<td class="dircell"><span class="dir dir-in"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1.5L8.5 5 1 8.5z"/></svg>in</span></td>
+<td class="name"><code>wr</code></td>
+<td></td>
+<td class="desc"><p>load wr_data</p></td>
+</tr>
+<tr id="port-idle" class="row-out">
+<td class="dircell"><span class="dir dir-out"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M9 1.5L1.5 5 9 8.5z"/></svg>out</span></td>
+<td class="name"><code>idle</code></td>
+<td><code class="tt ">logic</code></td>
+<td class="desc"><p>no transfer in progress</p></td>
+</tr>
+<tr id="port-tx" class="row-out">
+<td class="dircell"><span class="dir dir-out"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M9 1.5L1.5 5 9 8.5z"/></svg>out</span></td>
+<td class="name"><code>tx</code></td>
+<td><code class="tt ">logic</code></td>
+<td class="desc"><p>serial output</p></td>
+</tr>
+</tbody></table></div>
+
+
+
+<h2 id="used-by" class="sec"><a class="sec-anchor" href="#used-by">Instantiated by</a> <span class="count">1</span></h2>
+<ul class="links"><li><a href="../module/fifo_top.html"><code>fifo_top</code></a></li></ul>
+
+
+
+
+<h2 id="signals" class="sec"><a class="sec-anchor" href="#signals">Internal signals</a> <span class="count">1</span></h2>
+<div class="tablewrap"><table class="members compact">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr id="sig-bit_cnt_q"><td class="name"><code>bit_cnt_q</code></td><td><code class="tt ">logic [3:0]</code></td><td class="desc"><p>bits remaining in the current frame</p></td></tr></tbody></table></div>
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

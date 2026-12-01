@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fifo_item.svh | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity source-page">
+<header class="decl">
+  <h1><span class="kw">file</span> <span class="name">fifo_item.svh</span></h1>
+  <p class="where"><code>uvm/fifo_item.svh</code> <span>31 lines</span></p>
+</header>
+<p class="defines">Defines <a href="../class/fifo_agent_pkg.fifo_item.html"><code>fifo_item</code></a>.</p>
+<details class="notes"><summary>5 unresolved macros or includes (expected without a full file list)</summary>
+<ul><li><a href="#L-13">line 13</a> <code>`uvm_object_utils_begin</code></li><li><a href="#L-14">line 14</a> <code>`uvm_field_int</code></li><li><a href="#L-15">line 15</a> <code>`uvm_field_int</code></li><li><a href="#L-16">line 16</a> <code>`uvm_field_int</code></li><li><a href="#L-17">line 17</a> <code>`uvm_object_utils_end</code></li></ul></details>
+<div class="codewrap"><div class="source highlight"><pre><span></span><span id="L-1"><span class="c1">/// One write or read transfer on a FIFO port.</span>
+</span><span id="L-2"><span class="kd">class</span><span class="w"> </span><span class="nc">fifo_item</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="nc">uvm_sequence_item</span><span class="p">;</span>
+</span><span id="L-3">
+</span><span id="L-4"><span class="w">  </span><span class="k">rand</span><span class="w"> </span><span class="kt">bit</span><span class="w"> </span><span class="p">[</span><span class="mi">31</span><span class="o">:</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="n">data</span><span class="p">;</span><span class="w">          </span><span class="c1">///&lt; payload</span>
+</span><span id="L-5"><span class="w">  </span><span class="k">rand</span><span class="w"> </span><span class="kt">bit</span><span class="w">        </span><span class="n">last</span><span class="p">;</span><span class="w">          </span><span class="c1">///&lt; end-of-packet marker</span>
+</span><span id="L-6"><span class="w">  </span><span class="k">rand</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">delay</span><span class="p">;</span><span class="w">       </span><span class="c1">///&lt; idle cycles before the transfer</span>
+</span><span id="L-7"><span class="w">  </span><span class="kt">bit</span><span class="w">             </span><span class="n">is_read</span><span class="p">;</span><span class="w">       </span><span class="c1">///&lt; direction, set by the monitor</span>
+</span><span id="L-8">
+</span><span id="L-9"><span class="w">  </span><span class="c1">/// Keep delays short by default; tests may disable this.</span>
+</span><span id="L-10"><span class="w">  </span><span class="k">constraint</span><span class="w"> </span><span class="n">c_delay_short</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">soft</span><span class="w"> </span><span class="n">delay</span><span class="w"> </span><span class="ow">inside</span><span class="w"> </span><span class="p">{[</span><span class="mi">0</span><span class="o">:</span><span class="mi">3</span><span class="p">]};</span><span class="w"> </span><span class="p">}</span>
+</span><span id="L-11"><span class="w">  </span><span class="k">constraint</span><span class="w"> </span><span class="n">c_delay_legal</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">delay</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span><span id="L-12">
+</span><span id="L-13"><span class="w">  </span><span class="no">`uvm_object_utils_begin</span><span class="p">(</span><span class="n">fifo_item</span><span class="p">)</span>
+</span><span id="L-14"><span class="w">    </span><span class="no">`uvm_field_int</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w">    </span><span class="n">UVM_ALL_ON</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">UVM_HEX</span><span class="p">)</span>
+</span><span id="L-15"><span class="w">    </span><span class="no">`uvm_field_int</span><span class="p">(</span><span class="n">last</span><span class="p">,</span><span class="w">    </span><span class="n">UVM_ALL_ON</span><span class="p">)</span>
+</span><span id="L-16"><span class="w">    </span><span class="no">`uvm_field_int</span><span class="p">(</span><span class="n">delay</span><span class="p">,</span><span class="w">   </span><span class="n">UVM_ALL_ON</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">UVM_DEC</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">UVM_NOCOMPARE</span><span class="p">)</span>
+</span><span id="L-17"><span class="w">  </span><span class="no">`uvm_object_utils_end</span>
+</span><span id="L-18">
+</span><span id="L-19"><span class="w">  </span><span class="c1">/// Create an item.</span>
+</span><span id="L-20"><span class="w">  </span><span class="k">function</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"fifo_item"</span><span class="p">);</span>
+</span><span id="L-21"><span class="w">    </span><span class="k">super</span><span class="p">.</span><span class="k">new</span><span class="p">(</span><span class="n">name</span><span class="p">);</span>
+</span><span id="L-22"><span class="w">  </span><span class="k">endfunction</span>
+</span><span id="L-23">
+</span><span id="L-24"><span class="w">  </span><span class="c1">/// One-line summary for logs.</span>
+</span><span id="L-25"><span class="w">  </span><span class="k">extern</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">convert2string</span><span class="p">();</span>
+</span><span id="L-26"><span class="kd">endclass</span>
+</span><span id="L-27">
+</span><span id="L-28"><span class="c1">/// Formats as `data=&lt;hex&gt; last=&lt;0|1&gt; delay=&lt;n&gt;`.</span>
+</span><span id="L-29"><span class="k">function</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">fifo_item</span><span class="o">::</span><span class="n">convert2string</span><span class="p">();</span>
+</span><span id="L-30"><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">$</span><span class="n">sformatf</span><span class="p">(</span><span class="s">"data=%0h last=%0b delay=%0d"</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="p">,</span><span class="w"> </span><span class="n">delay</span><span class="p">);</span>
+</span><span id="L-31"><span class="k">endfunction</span>
+</span></pre></div>
+</div>
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

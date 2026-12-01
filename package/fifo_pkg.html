@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>package fifo_pkg | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity">
+<header class="decl">
+  <h1><span class="kw">package</span> <span class="name">fifo_pkg</span></h1>
+  <p class="where"><a class="src" href="../file/rtl__fifo_pkg.sv.html#L-7" title="View source">rtl/fifo_pkg.sv:7</a>
+</p>
+</header>
+<p class="lead">Shared types and helpers for the FIFO subsystem.</p><div class="prose"><p>All FIFOs in this design use the same status encoding, defined by <a href="../package/fifo_pkg.html#type-fifo_state_e"><code>fifo_state_e</code></a>.</p>
+</div><div class="prose"></div>
+
+
+
+<h2 id="parameters" class="sec"><a class="sec-anchor" href="#parameters">Parameters</a> <span class="count">1</span></h2>
+<div class="tablewrap"><table class="members params">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr id="param-DataWidth">
+<td class="name"><code>DataWidth</code></td>
+<td><code class="tt ">int unsigned</code></td>
+<td><code class="tt ">32</code></td>
+<td class="desc"><p>Default data width in bits.</p></td>
+</tr>
+</tbody></table></div>
+<h2 id="localparams" class="sec"><a class="sec-anchor" href="#localparams">Local parameters</a> <span class="count">1</span></h2>
+<div class="tablewrap"><table class="members params">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead>
+<tbody>
+<tr id="param-MaxDepth">
+<td class="name"><code>MaxDepth</code></td>
+<td><code class="tt ">int unsigned</code></td>
+<td><code class="tt ">1024</code></td>
+<td class="desc"><p>Upper bound on any FIFO depth</p></td>
+</tr>
+</tbody></table></div>
+
+<h2 id="types" class="sec"><a class="sec-anchor" href="#types">Types</a> <span class="count">3</span></h2>
+<article class="member typedef" id="type-fifo_state_e">
+  <header class="member-head"><h4><code class="sig"><span class="kw">typedef</span> <span class="kw">enum</span> <code class="tt ">logic [1:0]</code> <span class="sname">fifo_state_e</span></code></h4><a class="src" href="../file/rtl__fifo_pkg.sv.html#L-14" title="View source">fifo_pkg.sv:14</a></header>
+  <div class="member-body">
+<p>Occupancy state reported on the status interface.</p>  <div class="tablewrap"><table class="members compact">
+  <thead><tr><th scope="col">Value</th><th scope="col">Encoding</th><th scope="col">Description</th></tr></thead><tbody>
+<tr id="enum-FifoEmpty"><td class="name"><code>FifoEmpty</code></td><td><code>2&#39;b00</code></td><td class="desc"><p>no entries</p></td></tr><tr id="enum-FifoPartial"><td class="name"><code>FifoPartial</code></td><td></td><td class="desc"><p>at least one entry, not full</p></td></tr><tr id="enum-FifoFull"><td class="name"><code>FifoFull</code></td><td><code>2&#39;b11</code></td><td class="desc"><p>no free slots</p></td></tr>  </tbody></table></div>
+  </div>
+</article><article class="member typedef" id="type-fifo_entry_t">
+  <header class="member-head"><h4><code class="sig"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="kw">packed</span> <span class="sname">fifo_entry_t</span></code></h4><a class="src" href="../file/rtl__fifo_pkg.sv.html#L-21" title="View source">fifo_pkg.sv:21</a></header>
+  <div class="member-body">
+<p>One FIFO entry with sideband.</p>  <div class="tablewrap"><table class="members compact">
+  <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr><td class="name"><code>data</code></td><td><code class="tt ">logic [<a href="../package/fifo_pkg.html#param-DataWidth">DataWidth</a>-1:0]</code></td><td class="desc"><p>payload</p></td></tr><tr><td class="name"><code>last</code></td><td><code class="tt ">logic</code></td><td class="desc"><p>end of packet</p></td></tr><tr><td class="name"><code>user</code></td><td><code class="tt ">logic [3:0]</code></td><td class="desc"><p>user sideband bits</p></td></tr>  </tbody></table></div>
+  </div>
+</article><article class="member typedef" id="type-fifo_count_t">
+  <header class="member-head"><h4><code class="sig"><span class="kw">typedef</span> <code class="tt ">logic [$clog2(<a href="../package/fifo_pkg.html#param-MaxDepth">MaxDepth</a>):0]</code> <span class="sname">fifo_count_t</span></code></h4><a class="src" href="../file/rtl__fifo_pkg.sv.html#L-27" title="View source">fifo_pkg.sv:27</a></header>
+  <div class="member-body">
+<p>Occupancy counter type</p>  </div>
+</article>
+<h2 id="functions" class="sec"><a class="sec-anchor" href="#functions">Functions and tasks</a> <span class="count">1</span></h2>
+<article class="member" id="func-state_of">
+  <header class="member-head"><h4><code class="sig"><span class="kw">function</span> <code class="tt "><a href="../package/fifo_pkg.html#type-fifo_state_e">fifo_state_e</a></code> <span class="sname">state_of</span>(<code class="tt "><a href="../package/fifo_pkg.html#type-fifo_count_t">fifo_count_t</a></code> <span class="aname">count</span>, <code class="tt ">int unsigned</code> <span class="aname">depth</span>)</code></h4><a class="src" href="../file/rtl__fifo_pkg.sv.html#L-34" title="View source">fifo_pkg.sv:34</a></header>
+  <div class="member-body">
+<p>Compute the occupancy state from a count.</p><p class="ret"><span class="taglabel">Returns</span> the encoded <a href="../package/fifo_pkg.html#type-fifo_state_e"><code>fifo_state_e</code></a></p>  <dl class="args"><dt><code>count</code></dt><dd>current number of entries</dd><dt><code>depth</code></dt><dd>configured FIFO depth</dd></dl>
+  </div>
+</article>
+<h2 id="imported-by" class="sec"><a class="sec-anchor" href="#imported-by">Imported by</a> <span class="count">1</span></h2>
+<ul class="links"><li><a href="../module/sync_fifo.html"><code>sync_fifo</code></a></li></ul>
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

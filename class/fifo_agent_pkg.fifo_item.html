@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>class fifo_agent_pkg::fifo_item | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity">
+<header class="decl">
+  <h1><span class="kw">class</span> <span class="name">fifo_item</span></h1>
+  <p class="where"><span>in <a href="../package/fifo_agent_pkg.html"><code>fifo_agent_pkg</code></a></span>    <a class="src" href="../file/uvm__fifo_item.svh.html#L-2" title="View source">uvm/fifo_item.svh:2</a>
+<span class="role">UVM sequence item</span></p>
+</header>
+<p class="lead">One write or read transfer on a FIFO port.</p><div class="prose"></div>
+
+
+<div class="classhead">
+<dl class="facts">
+<dt>Extends</dt><dd><code class="tt ">uvm_sequence_item</code></dd><dt>Factory</dt><dd>Registered as a object with <code>`uvm_object_utils_begin</code></dd></dl>
+<figure class="lineage-fig" aria-label="Inheritance"><svg class="lineage" viewBox="0 0 166 102" width="166" height="102" role="img" aria-labelledby="lineage-title" xmlns="http://www.w3.org/2000/svg">
+<title id="lineage-title">Inheritance of fifo_item: 1 ancestors, 0 derived classes</title>
+<defs><marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="lin-arrow" d="M1,1 L11,6 L1,11 Z" fill="#f5f7f4" stroke="#5a6472" stroke-width="1.2"/></marker></defs>
+<rect class="lin-node lin-ext" x="8.0" y="8.0" width="150.1" height="30" rx="4" fill="#f5f7f4" stroke="#5a6472" stroke-width="1.2" stroke-dasharray="4 3"/><text class="lin-label lin-ext-t" x="83.0" y="27.0" text-anchor="middle" fill="#5a6472" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">uvm_sequence_item</text>
+<line class="lin-edge" x1="83.0" y1="64.0" x2="83.0" y2="39.0" stroke="#5a6472" stroke-width="1.2" marker-end="url(#gen)"/>
+<rect class="lin-node lin-self" x="37.2" y="64.0" width="91.7" height="30" rx="4" fill="#1c2430" stroke="#1c2430" stroke-width="1.2"/><text class="lin-label lin-self-t" x="83.0" y="83.0" text-anchor="middle" fill="#f5f7f4" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="600">fifo_item</text>
+</svg></figure></div>
+
+
+
+<h2 id="fields" class="sec"><a class="sec-anchor" href="#fields">Field automation</a> <span class="count">3</span></h2>
+<div class="tablewrap"><table class="members compact">
+<thead><tr><th scope="col">Field</th><th scope="col">Macro</th><th scope="col">Flags</th></tr></thead><tbody>
+<tr><td class="name"><a href="#prop-data"><code>data</code></a></td><td><code>`uvm_field_int</code></td><td><code class="small">UVM_ALL_ON | UVM_HEX</code></td></tr><tr><td class="name"><a href="#prop-last"><code>last</code></a></td><td><code>`uvm_field_int</code></td><td><code class="small">UVM_ALL_ON</code></td></tr><tr><td class="name"><a href="#prop-delay"><code>delay</code></a></td><td><code>`uvm_field_int</code></td><td><code class="small">UVM_ALL_ON | UVM_DEC | UVM_NOCOMPARE</code></td></tr></tbody></table></div>
+
+
+<h2 id="properties" class="sec"><a class="sec-anchor" href="#properties">Properties</a> <span class="count">4</span></h2>
+<div class="tablewrap"><table class="members">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr id="prop-data"><td class="name"><code>data</code> <span class="tag">rand</span></td>
+<td><code class="tt ">bit [31:0]</code></td><td class="desc"><p>payload</p></td></tr>
+<tr id="prop-last"><td class="name"><code>last</code> <span class="tag">rand</span></td>
+<td><code class="tt ">bit</code></td><td class="desc"><p>end-of-packet marker</p></td></tr>
+<tr id="prop-delay"><td class="name"><code>delay</code> <span class="tag">rand</span></td>
+<td><code class="tt ">int unsigned</code></td><td class="desc"><p>idle cycles before the transfer</p></td></tr>
+<tr id="prop-is_read"><td class="name"><code>is_read</code></td>
+<td><code class="tt ">bit</code></td><td class="desc"><p>direction, set by the monitor</p></td></tr>
+</tbody></table></div>
+
+<h2 id="methods" class="sec"><a class="sec-anchor" href="#methods">Methods</a> <span class="count">2</span></h2>
+<article class="member" id="method-new">
+  <header class="member-head"><h4><code class="sig"><span class="kw">function</span> <span class="sname">new</span>(<code class="tt ">string</code> <span class="aname">name</span> = &#34;fifo_item&#34;)</code></h4><a class="src" href="../file/uvm__fifo_item.svh.html#L-20" title="View source">fifo_item.svh:20</a></header>
+  <div class="member-body">
+<p>Create an item.</p>  </div>
+</article><article class="member" id="method-convert2string">
+  <header class="member-head"><h4><code class="sig"><span class="kw">extern</span> <span class="kw">function</span> <code class="tt ">string</code> <span class="sname">convert2string</span>()</code></h4><a class="src" href="../file/uvm__fifo_item.svh.html#L-25" title="View source">fifo_item.svh:25</a></header>
+  <div class="member-body">
+<p>One-line summary for logs.</p><p>Formats as <code>data=&lt;hex&gt; last=&lt;0|1&gt; delay=&lt;n&gt;</code>.</p>
+  </div>
+</article>
+<h2 id="constraints" class="sec"><a class="sec-anchor" href="#constraints">Constraints</a> <span class="count">2</span></h2>
+<article class="member" id="constraint-c_delay_short">
+  <header class="member-head"><h4><code class="sig"><span class="kw">constraint</span> <span class="sname">c_delay_short</span></code></h4><a class="src" href="../file/uvm__fifo_item.svh.html#L-10" title="View source">fifo_item.svh:10</a></header>
+  <div class="member-body"><p>Keep delays short by default; tests may disable this.</p><div class="code highlight"><pre><span></span><span class="k">soft</span><span class="w"> </span><span class="n">delay</span><span class="w"> </span><span class="ow">inside</span><span class="w"> </span><span class="p">{[</span><span class="mi">0</span><span class="o">:</span><span class="mi">3</span><span class="p">]};</span>
+</pre></div>
+</div>
+</article>
+<article class="member" id="constraint-c_delay_legal">
+  <header class="member-head"><h4><code class="sig"><span class="kw">constraint</span> <span class="sname">c_delay_legal</span></code></h4><a class="src" href="../file/uvm__fifo_item.svh.html#L-11" title="View source">fifo_item.svh:11</a></header>
+  <div class="member-body"><div class="code highlight"><pre><span></span><span class="n">delay</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
+</pre></div>
+</div>
+</article>
+
+
+
+
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

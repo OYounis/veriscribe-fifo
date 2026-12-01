@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>class fifo_agent_pkg::fifo_agent_cfg | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity">
+<header class="decl">
+  <h1><span class="kw">class</span> <span class="name">fifo_agent_cfg</span></h1>
+  <p class="where"><span>in <a href="../package/fifo_agent_pkg.html"><code>fifo_agent_pkg</code></a></span>    <a class="src" href="../file/uvm__fifo_agent_cfg.svh.html#L-2" title="View source">uvm/fifo_agent_cfg.svh:2</a>
+<span class="role">UVM object</span></p>
+</header>
+<p class="lead">Configuration object for <a href="../class/fifo_agent_pkg.fifo_agent.html"><code>fifo_agent</code></a>.</p><div class="prose"></div>
+
+
+<div class="classhead">
+<dl class="facts">
+<dt>Extends</dt><dd><code class="tt ">uvm_object</code></dd><dt>Factory</dt><dd>Registered as a object with <code>`uvm_object_utils</code></dd></dl>
+<figure class="lineage-fig" aria-label="Inheritance"><svg class="lineage" viewBox="0 0 144 102" width="144" height="102" role="img" aria-labelledby="lineage-title" xmlns="http://www.w3.org/2000/svg">
+<title id="lineage-title">Inheritance of fifo_agent_cfg: 1 ancestors, 0 derived classes</title>
+<defs><marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="lin-arrow" d="M1,1 L11,6 L1,11 Z" fill="#f5f7f4" stroke="#5a6472" stroke-width="1.2"/></marker></defs>
+<rect class="lin-node lin-ext" x="22.6" y="8.0" width="99.0" height="30" rx="4" fill="#f5f7f4" stroke="#5a6472" stroke-width="1.2" stroke-dasharray="4 3"/><text class="lin-label lin-ext-t" x="72.1" y="27.0" text-anchor="middle" fill="#5a6472" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">uvm_object</text>
+<line class="lin-edge" x1="72.1" y1="64.0" x2="72.1" y2="39.0" stroke="#5a6472" stroke-width="1.2" marker-end="url(#gen)"/>
+<rect class="lin-node lin-self" x="8.0" y="64.0" width="128.2" height="30" rx="4" fill="#1c2430" stroke="#1c2430" stroke-width="1.2"/><text class="lin-label lin-self-t" x="72.1" y="83.0" text-anchor="middle" fill="#f5f7f4" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="600">fifo_agent_cfg</text>
+</svg></figure></div>
+
+
+
+
+
+<h2 id="properties" class="sec"><a class="sec-anchor" href="#properties">Properties</a> <span class="count">3</span></h2>
+<div class="tablewrap"><table class="members">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr id="prop-mode"><td class="name"><code>mode</code></td>
+<td><code class="tt "><a href="../package/fifo_agent_pkg.html#type-fifo_agent_mode_e">fifo_agent_mode_e</a></code> <span class="dflt">= <code>FIFO_MASTER</code></span></td><td class="desc"><p>active role of the agent</p></td></tr>
+<tr id="prop-has_coverage"><td class="name"><code>has_coverage</code></td>
+<td><code class="tt ">bit</code> <span class="dflt">= <code>1</code></span></td><td class="desc"><p>enable the monitor covergroup</p></td></tr>
+<tr id="prop-vif"><td class="name"><code>vif</code></td>
+<td><code class="tt ">virtual <a href="../interface/stream_if.html">stream_if</a></code></td><td class="desc"><p>interface handle, set by the test</p></td></tr>
+</tbody></table></div>
+
+<h2 id="methods" class="sec"><a class="sec-anchor" href="#methods">Methods</a> <span class="count">1</span></h2>
+<article class="member" id="method-new">
+  <header class="member-head"><h4><code class="sig"><span class="kw">function</span> <span class="sname">new</span>(<code class="tt ">string</code> <span class="aname">name</span> = &#34;fifo_agent_cfg&#34;)</code></h4><a class="src" href="../file/uvm__fifo_agent_cfg.svh.html#L-9" title="View source">fifo_agent_cfg.svh:9</a></header>
+  <div class="member-body">
+  </div>
+</article>
+
+
+
+
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

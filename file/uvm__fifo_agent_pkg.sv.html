@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fifo_agent_pkg.sv | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity source-page">
+<header class="decl">
+  <h1><span class="kw">file</span> <span class="name">fifo_agent_pkg.sv</span></h1>
+  <p class="where"><code>uvm/fifo_agent_pkg.sv</code> <span>24 lines</span></p>
+</header>
+<p class="defines">Defines <a href="../package/fifo_agent_pkg.html"><code>fifo_agent_pkg</code></a>.</p>
+<details class="notes"><summary>1 unresolved macro or include (expected without a full file list)</summary>
+<ul><li><a href="#L-7">line 7</a> <code>uvm_macros.svh, No such file or directory</code></li></ul></details>
+<div class="codewrap"><div class="source highlight"><pre><span></span><span id="L-1"><span class="c1">/// UVM agent for the FIFO write/read streaming ports.</span>
+</span><span id="L-2"><span class="c1">///</span>
+</span><span id="L-3"><span class="c1">/// Contains the sequence item, driver, monitor, sequencer, agent and a small</span>
+</span><span id="L-4"><span class="c1">/// sequence library. Import it together with `uvm_pkg`.</span>
+</span><span id="L-5"><span class="kn">package</span><span class="w"> </span><span class="n">fifo_agent_pkg</span><span class="p">;</span>
+</span><span id="L-6"><span class="w">  </span><span class="k">import</span><span class="w"> </span><span class="n">uvm_pkg</span><span class="o">::*</span><span class="p">;</span>
+</span><span id="L-7"><span class="w">  </span><span class="no">`include</span><span class="w"> </span><span class="s">"uvm_macros.svh"</span>
+</span><span id="L-8">
+</span><span id="L-9"><span class="w">  </span><span class="c1">/// Agent operating mode.</span>
+</span><span id="L-10"><span class="w">  </span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">FIFO_MASTER</span><span class="p">,</span><span class="w"> </span><span class="n">FIFO_SLAVE</span><span class="p">,</span><span class="w"> </span><span class="n">FIFO_PASSIVE</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">fifo_agent_mode_e</span><span class="p">;</span>
+</span><span id="L-11">
+</span><span id="L-12"><span class="w">  </span><span class="k">typedef</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">fifo_item</span><span class="p">;</span>
+</span><span id="L-13">
+</span><span id="L-14"><span class="w">  </span><span class="no">`include</span><span class="w"> </span><span class="s">"fifo_item.svh"</span>
+</span><span id="L-15"><span class="w">  </span><span class="no">`include</span><span class="w"> </span><span class="s">"fifo_agent_cfg.svh"</span>
+</span><span id="L-16">
+</span><span id="L-17"><span class="w">  </span><span class="c1">/// Sequencer for @ref fifo_item transactions.</span>
+</span><span id="L-18"><span class="w">  </span><span class="k">typedef</span><span class="w"> </span><span class="n">uvm_sequencer</span><span class="w"> </span><span class="p">#(</span><span class="n">fifo_item</span><span class="p">)</span><span class="w"> </span><span class="n">fifo_sequencer</span><span class="p">;</span>
+</span><span id="L-19">
+</span><span id="L-20"><span class="w">  </span><span class="no">`include</span><span class="w"> </span><span class="s">"fifo_driver.svh"</span>
+</span><span id="L-21"><span class="w">  </span><span class="no">`include</span><span class="w"> </span><span class="s">"fifo_monitor.svh"</span>
+</span><span id="L-22"><span class="w">  </span><span class="no">`include</span><span class="w"> </span><span class="s">"fifo_agent.svh"</span>
+</span><span id="L-23"><span class="w">  </span><span class="no">`include</span><span class="w"> </span><span class="s">"fifo_seq_lib.svh"</span>
+</span><span id="L-24"><span class="k">endpackage</span>
+</span></pre></div>
+</div>
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>

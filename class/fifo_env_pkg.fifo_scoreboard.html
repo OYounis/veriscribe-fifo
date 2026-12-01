@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>class fifo_env_pkg::fifo_scoreboard | FIFO Subsystem Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem("vs-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <button id="navtoggle" class="iconbtn navtoggle" type="button" aria-label="Show navigation" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <a class="brand" href="../index.html">FIFO Subsystem Reference</a>
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="Search modules, ports, classes, methods" autocomplete="off" spellcheck="false"
+           aria-label="Search the documentation" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <nav class="toplinks" aria-label="Site">
+    <a href="../classes.html">Classes</a>
+    <a href="../files.html">Files</a>
+    <a href="../coverage.html">Coverage</a>
+  </nav>
+  <button id="theme" class="iconbtn" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <input id="navfilter" type="search" placeholder="Filter list" aria-label="Filter the navigation list" spellcheck="false">
+    <nav id="nav" aria-label="Packages, modules and classes"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+<article class="entity">
+<header class="decl">
+  <h1><span class="kw">class</span> <span class="name">fifo_scoreboard</span></h1>
+  <p class="where"><span>in <a href="../package/fifo_env_pkg.html"><code>fifo_env_pkg</code></a></span>    <a class="src" href="../file/uvm__fifo_env_pkg.sv.html#L-11" title="View source">uvm/fifo_env_pkg.sv:11</a>
+<span class="role">UVM scoreboard</span></p>
+</header>
+<p class="lead">In-order scoreboard comparing written and read data.</p><div class="prose"></div>
+
+
+<div class="classhead">
+<dl class="facts">
+<dt>Extends</dt><dd><code class="tt ">uvm_scoreboard</code></dd><dt>Factory</dt><dd>Registered as a component with <code>`uvm_component_utils</code></dd><dt>Phases</dt><dd><a href="#method-check_phase"><code>check_phase</code></a></dd></dl>
+<figure class="lineage-fig" aria-label="Inheritance"><svg class="lineage" viewBox="0 0 152 102" width="152" height="102" role="img" aria-labelledby="lineage-title" xmlns="http://www.w3.org/2000/svg">
+<title id="lineage-title">Inheritance of fifo_scoreboard: 1 ancestors, 0 derived classes</title>
+<defs><marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path class="lin-arrow" d="M1,1 L11,6 L1,11 Z" fill="#f5f7f4" stroke="#5a6472" stroke-width="1.2"/></marker></defs>
+<rect class="lin-node lin-ext" x="11.7" y="8.0" width="128.2" height="30" rx="4" fill="#f5f7f4" stroke="#5a6472" stroke-width="1.2" stroke-dasharray="4 3"/><text class="lin-label lin-ext-t" x="75.8" y="27.0" text-anchor="middle" fill="#5a6472" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12">uvm_scoreboard</text>
+<line class="lin-edge" x1="75.8" y1="64.0" x2="75.8" y2="39.0" stroke="#5a6472" stroke-width="1.2" marker-end="url(#gen)"/>
+<rect class="lin-node lin-self" x="8.0" y="64.0" width="135.5" height="30" rx="4" fill="#1c2430" stroke="#1c2430" stroke-width="1.2"/><text class="lin-label lin-self-t" x="75.8" y="83.0" text-anchor="middle" fill="#f5f7f4" font-family="'Spline Sans Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="600">fifo_scoreboard</text>
+</svg></figure></div>
+
+<h2 id="tlm" class="sec"><a class="sec-anchor" href="#tlm">TLM ports and exports</a> <span class="count">2</span></h2>
+<div class="tablewrap"><table class="members">
+<thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Type</th></tr></thead><tbody>
+<tr><td class="name"><a href="#prop-wr_imp"><code>wr_imp</code></a></td><td>analysis imp wr</td><td><code class="tt ">uvm_analysis_imp_wr #(<a href="../class/fifo_agent_pkg.fifo_item.html">fifo_item</a>, <a href="../class/fifo_env_pkg.fifo_scoreboard.html">fifo_scoreboard</a>)</code></td></tr>
+<tr><td class="name"><a href="#prop-rd_imp"><code>rd_imp</code></a></td><td>analysis imp rd</td><td><code class="tt ">uvm_analysis_imp_rd #(<a href="../class/fifo_agent_pkg.fifo_item.html">fifo_item</a>, <a href="../class/fifo_env_pkg.fifo_scoreboard.html">fifo_scoreboard</a>)</code></td></tr>
+</tbody></table></div>
+
+
+
+
+<h2 id="properties" class="sec"><a class="sec-anchor" href="#properties">Properties</a> <span class="count">3</span></h2>
+<div class="tablewrap"><table class="members">
+<thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Description</th></tr></thead><tbody>
+<tr id="prop-wr_imp"><td class="name"><code>wr_imp</code></td>
+<td><code class="tt ">uvm_analysis_imp_wr #(<a href="../class/fifo_agent_pkg.fifo_item.html">fifo_item</a>, <a href="../class/fifo_env_pkg.fifo_scoreboard.html">fifo_scoreboard</a>)</code></td><td class="desc"><p>writes, from the input agent</p></td></tr>
+<tr id="prop-rd_imp"><td class="name"><code>rd_imp</code></td>
+<td><code class="tt ">uvm_analysis_imp_rd #(<a href="../class/fifo_agent_pkg.fifo_item.html">fifo_item</a>, <a href="../class/fifo_env_pkg.fifo_scoreboard.html">fifo_scoreboard</a>)</code></td><td class="desc"><p>reads, from the output agent</p></td></tr>
+<tr id="prop-expected"><td class="name"><code>expected[$]</code></td>
+<td><code class="tt "><a href="../class/fifo_agent_pkg.fifo_item.html">fifo_item</a></code></td><td class="desc"><p>pending writes</p></td></tr>
+</tbody></table></div>
+
+<h2 id="methods" class="sec"><a class="sec-anchor" href="#methods">Methods</a> <span class="count">4</span></h2>
+<article class="member" id="method-new">
+  <header class="member-head"><h4><code class="sig"><span class="kw">function</span> <span class="sname">new</span>(<code class="tt ">string</code> <span class="aname">name</span>, <code class="tt ">uvm_component</code> <span class="aname">parent</span>)</code></h4><a class="src" href="../file/uvm__fifo_env_pkg.sv.html#L-18" title="View source">fifo_env_pkg.sv:18</a></header>
+  <div class="member-body">
+  </div>
+</article><article class="member" id="method-write_wr">
+  <header class="member-head"><h4><code class="sig"><span class="kw">function</span> <code class="tt ">void</code> <span class="sname">write_wr</span>(<code class="tt "><a href="../class/fifo_agent_pkg.fifo_item.html">fifo_item</a></code> <span class="aname">t</span>)</code></h4><a class="src" href="../file/uvm__fifo_env_pkg.sv.html#L-22" title="View source">fifo_env_pkg.sv:22</a></header>
+  <div class="member-body">
+  </div>
+</article><article class="member" id="method-write_rd">
+  <header class="member-head"><h4><code class="sig"><span class="kw">function</span> <code class="tt ">void</code> <span class="sname">write_rd</span>(<code class="tt "><a href="../class/fifo_agent_pkg.fifo_item.html">fifo_item</a></code> <span class="aname">t</span>)</code></h4><a class="src" href="../file/uvm__fifo_env_pkg.sv.html#L-23" title="View source">fifo_env_pkg.sv:23</a></header>
+  <div class="member-body">
+  </div>
+</article><article class="member" id="method-check_phase">
+  <header class="member-head"><h4><code class="sig"><span class="kw">virtual</span> <span class="kw">function</span> <code class="tt ">void</code> <span class="sname">check_phase</span>(<code class="tt ">uvm_phase</code> <span class="aname">phase</span>)</code></h4><a class="src" href="../file/uvm__fifo_env_pkg.sv.html#L-25" title="View source">fifo_env_pkg.sv:25</a></header>
+  <div class="member-body">
+  </div>
+</article>
+
+
+
+
+</article>
+    <footer class="foot">Generated by <a href="https://veriscribe.dev">VeriScribe</a> 2.0.0.dev0</footer>
+  </main>
+</div>
+<script src="../assets/nav.js"></script>
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/skins/default.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wavedrom/3.5.0/wavedrom.min.js" defer></script>
+</body>
+</html>
